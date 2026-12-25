@@ -1,7 +1,18 @@
 {
   "name": "arshlaw-site",
   "compatibility_date": "2026-10-01",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Testimoni ARSH Education. Tanpa id: Wrangler membuat namespace KV otomatis saat deploy.
+  "kv_namespaces": [
+    { "binding": "TESTIMONIALS" }
+  ],
+  "vars": {
+    // SHA-256 dari kunci admin halaman /arsh-education/testimonials/admin/ (kuncinya sendiri tidak disimpan di repo)
+    "ADMIN_KEY_SHA256": "86e736756f9862d12ae93cb69612717ab5fd722088b6b5d8f400ef626253f832"
   }
 }

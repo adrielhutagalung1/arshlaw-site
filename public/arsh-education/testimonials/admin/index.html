@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage testimonials | The Learning Booster</title>
+<meta name="description" content="Admin page for testimonials.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="The Learning Booster">
+<meta property="og:title" content="Manage testimonials | The Learning Booster">
+<meta property="og:description" content="Admin page for testimonials.">
+<meta property="og:image" content="https://www.arshlaw.id/arsh-education/classroom.webp">
+<meta name="theme-color" content="#CFE6F8">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/arsh-education/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/arsh-education/" aria-label="The Learning Booster, home">
+      <b>The Learning <span>Booster</span></b>
+      <small>by ARSH Education Center</small>
+    </a>
+    <nav aria-label="Main">
+      <a class="l" href="/arsh-education/#subjects">Subjects</a>
+      <a class="l" href="/arsh-education/#packages">Packages</a>
+      <a class="l" href="/arsh-education/testimonials/">Testimonials</a>
+      <a class="l" href="/arsh-education/#contact">Contact</a>
+      <a class="btn btn-small" href="https://wa.me/6281973140134?text=Hello%20The%20Learning%20Booster%2C%20I%27d%20like%20to%20ask%20about%20classes%20for%20my%20child." target="_blank" rel="noopener">Chat with us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="head">
+        <h1>Manage <span class="blue">testimonials</span></h1>
+        <p>New stories wait here until you approve them.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <form class="form" id="login" style="max-width:460px">
+        <div class="field"><label for="key">Admin key</label><input type="password" id="key" autocomplete="current-password" required></div>
+        <div id="lmsg" role="status"></div>
+        <button class="btn" type="submit">Open</button>
+      </form>
+      <div id="panel" hidden>
+        <div class="tabs" role="group" aria-label="Filter">
+          <button type="button" data-f="pending" aria-pressed="true">Waiting</button>
+          <button type="button" data-f="approved" aria-pressed="false">Shown on site</button>
+          <button type="button" data-f="all" aria-pressed="false">All</button>
+          <button type="button" id="out" aria-pressed="false">Log out</button>
+        </div>
+        <div id="items" class="admin-list" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Learning Booster by ARSH Education Center</span>
+    <span>Ages 3–10 · South Tangerang</span>
+  </div>
+</footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let key='',filter='pending',items=[];
+  try{key=sessionStorage.getItem('lbk')||''}catch(e){}
+  const api=(method,body)=>fetch('/api/testimonials/admin',{method,headers:{'authorization':'Bearer '+key,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error'),{status:r.status});return j});
+  const render=()=>{
+    const show=items.filter(t=>filter==='all'||t.status===filter);
+    $('items').innerHTML=show.length?show.map(t=>`<article class="admin-item"><div><b style="font-family:var(--head);font-size:1.15rem;color:var(--navy)">${esc(t.name)}</b><span class="status ${t.status}">${t.status==='approved'?'Shown':'Waiting'}</span></div><div class="meta">${esc([t.role,t.program,new Date(t.created).toLocaleString()].filter(Boolean).join(' · '))}</div><p>${esc(t.text)}</p><div class="acts">${t.status==='approved'?`<button class="btn btn-small btn-line" data-a="hide" data-id="${esc(t.id)}">Hide from site</button>`:`<button class="btn btn-small" data-a="approve" data-id="${esc(t.id)}">Approve</button>`}<button class="btn btn-small btn-danger" data-a="delete" data-id="${esc(t.id)}">Delete</button></div></article>`).join(''):'<p class="center" style="color:var(--muted)">Nothing here.</p>';
+  };
+  const load=async()=>{
+    try{const j=await api('GET');items=j.items||[];$('login').hidden=true;$('panel').hidden=false;render()}
+    catch(e){$('login').hidden=false;$('panel').hidden=true;if(key){$('lmsg').className='msg err';$('lmsg').textContent=e.status===401?'That key is not right.':'Could not load. Please try again.'}}
+  };
+  $('login').addEventListener('submit',e=>{e.preventDefault();key=$('key').value.trim();try{sessionStorage.setItem('lbk',key)}catch(e){}load()});
+  $('out').addEventListener('click',()=>{key='';try{sessionStorage.removeItem('lbk')}catch(e){}$('key').value='';$('lmsg').textContent='';$('lmsg').className='';$('panel').hidden=true;$('login').hidden=false});
+  document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+  const confirmDel=new Set();
+  $('items').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-a]');if(!b)return;
+    const id=b.dataset.id,a=b.dataset.a;
+    if(a==='delete'&&!confirmDel.has(id)){confirmDel.add(id);b.textContent='Tap again to delete';return}
+    b.disabled=true;
+    try{await api('POST',{id,action:a});await load()}catch(err){b.disabled=false;b.textContent='Failed, try again'}
+  });
+  if(key)load();
+}
+</script>
+</body>
+</html>

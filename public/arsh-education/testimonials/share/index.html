@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your story | The Learning Booster</title>
+<meta name="description" content="Tell us about your child’s learning at The Learning Booster by ARSH Education Center.">
+<link rel="canonical" href="https://www.arshlaw.id/arsh-education/testimonials/share/">
+<meta property="og:site_name" content="The Learning Booster">
+<meta property="og:title" content="Share your story | The Learning Booster">
+<meta property="og:description" content="Tell us about your child’s learning at The Learning Booster by ARSH Education Center.">
+<meta property="og:image" content="https://www.arshlaw.id/arsh-education/classroom.webp">
+<meta name="theme-color" content="#CFE6F8">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/arsh-education/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/arsh-education/" aria-label="The Learning Booster, home">
+      <b>The Learning <span>Booster</span></b>
+      <small>by ARSH Education Center</small>
+    </a>
+    <nav aria-label="Main">
+      <a class="l" href="/arsh-education/#subjects">Subjects</a>
+      <a class="l" href="/arsh-education/#packages">Packages</a>
+      <a class="l" href="/arsh-education/testimonials/">Testimonials</a>
+      <a class="l" href="/arsh-education/#contact">Contact</a>
+      <a class="btn btn-small" href="https://wa.me/6281973140134?text=Hello%20The%20Learning%20Booster%2C%20I%27d%20like%20to%20ask%20about%20classes%20for%20my%20child." target="_blank" rel="noopener">Chat with us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="head">
+        <h1>Share your <span class="blue">story</span></h1>
+        <p>Tell other parents how your child is learning with us. We read every story before it appears on the site.</p>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <form class="form" id="f" novalidate>
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" maxlength="60" autocomplete="name" placeholder="e.g. Mrs. Rina" required><small>This name will be shown with your story.</small></div>
+        <div class="field"><label for="role">About your child <small>(optional)</small></label><input type="text" id="role" name="role" maxlength="80" placeholder="e.g. Mother of Nayla, 6 years old"></div>
+        <div class="field"><label for="program">Subject</label><select id="program" name="program"><option value="">Choose one (optional)</option><option>English Phonics</option><option>Mathematics</option><option>Creative Coding</option><option>More than one subject</option></select></div>
+        <div class="field"><label for="text">Your story</label><textarea id="text" name="text" maxlength="1200" placeholder="What has changed for your child since joining?" required></textarea><span class="count" id="count">0 / 1200</span></div>
+        <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check" for="consent"><input type="checkbox" id="consent" name="consent"><span>I agree that ARSH Education Center may show my name and story on this website.</span></label>
+        <div id="msg" role="status"></div>
+        <button class="btn" type="submit" id="send">Send my story</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Learning Booster by ARSH Education Center</span>
+    <span>Ages 3–10 · South Tangerang</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f=document.getElementById('f'),msg=document.getElementById('msg'),send=document.getElementById('send'),text=document.getElementById('text'),count=document.getElementById('count');
+  const show=(t,ok)=>{msg.className='msg '+(ok?'ok':'err');msg.textContent=t};
+  text.addEventListener('input',()=>{count.textContent=text.value.length+' / 1200'});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id);
+    const d={name:v('name').value,role:v('role').value,program:v('program').value,text:text.value,website:v('website').value,consent:v('consent').checked};
+    if(d.name.trim().length<2)return show('Please write your name.');
+    if(d.text.trim().length<20)return show('Please write at least a sentence or two.');
+    if(!d.consent)return show('Please tick the consent box.');
+    send.disabled=true;send.textContent='Sending…';
+    try{
+      const r=await fetch('/api/testimonials',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');
+      f.reset();count.textContent='0 / 1200';
+      show('Thank you! Your story has been sent. It will appear on the site once we have read it.',true);
+    }catch(err){show(err.message)}
+    finally{send.disabled=false;send.textContent='Send my story'}
+  });
+}
+</script>
+</body>
+</html>
