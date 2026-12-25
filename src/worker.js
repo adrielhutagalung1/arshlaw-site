@@ -52,7 +52,7 @@ async function submit(request, env) {
     program: PROGRAMS.includes(body.program) ? body.program : "",
     text: String(body.text ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, LIMITS.text),
   };
-  if (t.name.length < 2) return json({ error: "Please write your name." }, 400);
+  if (t.name.length < 2) return json({ error: "Please write your name or initials." }, 400);
   if (t.text.length < 20) return json({ error: "Please write at least a sentence or two." }, 400);
   if (body.consent !== true) return json({ error: "Please tick the consent box." }, 400);
   const created = new Date().toISOString();
