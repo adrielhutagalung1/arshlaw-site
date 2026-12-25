@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Learning Booster | ARSH Education Center</title>
+<meta name="description" content="Les coding, matematika, dan English phonics untuk anak usia 4 sampai 10 tahun di Graha Raya, Tangerang Selatan. Jam kelas fleksibel.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.arshlaw.id/learning-booster/">
+<meta property="og:site_name" content="The Learning Booster">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Learning Booster | ARSH Education Center">
+<meta property="og:description" content="Les coding, matematika, dan English phonics untuk anak usia 4 sampai 10 tahun di Graha Raya, Tangerang Selatan.">
+<meta property="og:url" content="https://www.arshlaw.id/learning-booster/">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#F5EFE4">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F5EFE4; --paper:#FBF8F2; --ink:#23212C; --text:#3B3946; --muted:#6E6A78;
+  --gold:#B77F3C; --gold-text:#8C5E26; --red:#9B1B30; --teal:#2E6B66; --sky:#DCE8E6; --blush:#F1DCD6; --sand:#EDDCC2;
+  --serif:"Libre Caslon Display","Big Caslon",Georgia,serif; --serif-text:"Libre Caslon Text",Georgia,serif;
+  --sans:"DM Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --wrap:1160px; --g:clamp(18px,4vw,36px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--text);font:400 17px/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--g)}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:400}
+h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.3}
+em{font-family:var(--serif-text);font-style:italic;color:var(--gold-text)}
+p{margin:0 0 1em}
+.todo{background:#FFE9A8;color:#5A4300;padding:0 .3em;border-radius:3px;font-size:.92em;white-space:nowrap}
+
+/* tombol: sudut daun */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:15px 26px;border-radius:0 22px 0 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;transition:transform .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-2px);background:var(--gold)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-small{padding:10px 18px;font-size:.92rem;border-radius:0 16px 0 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.92);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--ink)}
+.brand b i{font-family:var(--serif-text);color:var(--gold)}
+.brand span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+nav{display:flex;align-items:center;gap:28px}
+nav a.link{text-decoration:none;font-size:.95rem;color:var(--text)}
+nav a.link:hover{color:var(--gold-text)}
+@media(max-width:760px){nav a.link{display:none}.brand b{font-size:1.2rem}.brand span{font-size:.62rem}}
+.btn{white-space:nowrap}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:22px}
+.lead{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:34em;margin:26px 0 34px;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border-radius:0 56px 0 56px;color:var(--ink);opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.tile .glyph{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.2rem);line-height:1}
+.tile small{font-weight:600;font-size:.85rem;letter-spacing:.04em}
+.t1{background:var(--sky);animation-delay:.1s}
+.t1 .glyph{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--teal)}
+.t2{background:var(--blush);animation-delay:.25s;transform:translateY(42px)}
+.t2 .glyph{color:var(--red)}
+.t3{background:var(--sand);animation-delay:.4s}
+.t3 .glyph{font-family:var(--serif-text);font-style:italic;color:var(--gold-text)}
+.t4{background:var(--ink);color:#fff;animation-delay:.55s;transform:translateY(42px)}
+.t4 .glyph{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--gold)}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.t2,.t4{animation-name:rise2}
+@keyframes rise2{to{opacity:1;transform:translateY(24px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.tiles{max-width:440px}}
+
+/* seksi */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{max-width:40em;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head p{color:var(--muted);font-size:1.08rem;margin-top:16px}
+.paper{background:var(--paper)}
+
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prog{background:#fff;padding:34px 30px 30px;border-radius:0 40px 0 40px;display:flex;flex-direction:column;gap:14px;transition:transform .3s ease}
+.prog:hover{transform:translateY(-4px)}
+.prog .mark{width:58px;height:58px;border-radius:0 20px 0 20px;display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem}
+.prog:nth-child(1) .mark{background:var(--sky);color:var(--teal);font-family:ui-monospace,Menlo,monospace;font-size:1.1rem;font-weight:700}
+.prog:nth-child(2) .mark{background:var(--blush);color:var(--red)}
+.prog:nth-child(3) .mark{background:var(--sand);color:var(--gold-text);font-family:var(--serif-text);font-style:italic}
+.prog p{margin:0;color:var(--text)}
+.prog ul{margin:6px 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--muted)}
+.prog li{padding:4px 0 4px 20px;position:relative}
+.prog li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:0 4px 0 4px;background:var(--gold)}
+@media(max-width:900px){.programs{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--ink);line-height:1}
+.fact b i{font-family:var(--serif-text);color:var(--gold)}
+.fact span{display:block;margin-top:12px;color:var(--muted);font-size:.98rem;max-width:16em}
+@media(max-width:860px){.facts{grid-template-columns:1fr 1fr;row-gap:40px}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{counter-increment:s;padding-top:8px}
+.step::before{content:counter(s);display:block;font-family:var(--serif);font-size:4.5rem;line-height:1;color:var(--gold);margin-bottom:12px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted);margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.cta{background:var(--ink);color:#D8D5DE}
+.cta .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.cta h2{color:#fff}
+.cta h2 em{color:var(--gold)}
+.cta .btn{background:var(--gold)}
+.cta .btn:hover{background:#fff;color:var(--ink)}
+.cta .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.cta .btn-ghost:hover{background:#fff;color:var(--ink)}
+.place dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:20px}
+.place dd{margin:6px 0 0;color:#fff;font-size:1.05rem}
+@media(max-width:860px){.cta .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#8F8B99;font-size:.88rem;padding:0 0 40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tile,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Learning Booster, beranda">
+      <b>The Learning <i>Booster</i></b>
+      <span>oleh ARSH Education Center</span>
+    </a>
+    <nav aria-label="Navigasi">
+      <a class="link" href="#program">Program</a>
+      <a class="link" href="#cara">Cara belajar</a>
+      <a class="link" href="#daftar">Lokasi</a>
+      <a class="btn btn-small" href="https://wa.me/6281973140134?text=Halo%20The%20Learning%20Booster%2C%20saya%20ingin%20bertanya%20tentang%20kelas%20untuk%20anak%20saya." target="_blank" rel="noopener">Tanya jadwal</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Graha Raya, Tangerang Selatan</div>
+        <h1>Coding, matematika, dan <em>English phonics</em> untuk anak 4–10 tahun.</h1>
+        <p class="lead">The Learning Booster adalah tempat les kecil di Graha Raya. Anak belajar berpikir runtut, berhitung dengan paham, dan membaca dalam bahasa Inggris, pada jam yang bisa disesuaikan dengan jadwal keluarga.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/6281973140134?text=Halo%20The%20Learning%20Booster%2C%20saya%20ingin%20bertanya%20tentang%20kelas%20untuk%20anak%20saya." target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+          <a class="btn btn-ghost" href="#program">Lihat program</a>
+        </div>
+      </div>
+      <div class="tiles" aria-hidden="true">
+        <div class="tile t1"><span class="glyph">&lt;/&gt;</span><small>Coding</small></div>
+        <div class="tile t2"><span class="glyph">1+2</span><small>Matematika</small></div>
+        <div class="tile t3"><span class="glyph">Aa</span><small>English phonics</small></div>
+        <div class="tile t4"><span class="glyph">4–10</span><small>tahun</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="paper">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Tiga <em>program</em></h2>
+        <p>Anak bisa mengambil satu program atau menggabungkannya. Materi disesuaikan dengan usia dan kemampuan masing-masing anak.</p>
+      </div>
+      <div class="programs">
+        <article class="prog reveal">
+          <div class="mark">&lt;/&gt;</div>
+          <h3>Coding</h3>
+          <p>Anak belajar memecah masalah menjadi langkah-langkah kecil dan menyusunnya menjadi perintah yang berurutan.</p>
+          <ul><li>Urutan dan pola</li><li>Logika sebab dan akibat</li><li>Mencari dan memperbaiki kesalahan</li></ul>
+        </article>
+        <article class="prog reveal">
+          <div class="mark">1+2</div>
+          <h3>Matematika</h3>
+          <p>Berhitung yang dipahami, bukan dihafal. Anak diajak melihat mengapa sebuah jawaban benar.</p>
+          <ul><li>Bilangan dan operasi hitung</li><li>Pola dan bentuk</li><li>Soal cerita sehari-hari</li></ul>
+        </article>
+        <article class="prog reveal">
+          <div class="mark">Aa</div>
+          <h3>English phonics</h3>
+          <p>Mengenal bunyi huruf dalam bahasa Inggris sampai anak bisa membaca kata dan kalimat sendiri.</p>
+          <ul><li>Bunyi huruf dan gabungannya</li><li>Membaca kata pendek</li><li>Membaca kalimat sederhana</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Cara kami <em>mengajar</em></h2>
+      </div>
+      <div class="facts">
+        <div class="fact reveal"><b>4–10</b><span>tahun, dari usia prasekolah sampai sekolah dasar</span></div>
+        <div class="fact reveal"><b><i>bebas</i></b><span>jam kelas, diatur bersama orang tua</span></div>
+        <div class="fact reveal"><b>2</b><span>pengajar tetap yang mengenal setiap anak</span></div>
+        <div class="fact reveal"><b>1</b><span>tempat belajar sendiri di Graha Raya, lengkap dengan fasilitasnya</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Mulai dalam <em>tiga langkah</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Kirim pesan</h3><p>Ceritakan usia anak dan program yang diminati lewat WhatsApp.</p></div>
+        <div class="step reveal"><h3>Pilih jam</h3><p>Kami cocokkan jadwal kelas dengan waktu luang anak dan keluarga.</p></div>
+        <div class="step reveal"><h3>Mulai belajar</h3><p>Anak datang ke Graha Raya dan mulai kelas pertamanya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar" class="cta">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Ada pertanyaan tentang <em>kelas</em>?</h2>
+        <p style="margin:20px 0 32px;max-width:32em">Tanyakan jadwal, biaya, dan program yang cocok untuk anak Anda. Kami balas lewat WhatsApp.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/6281973140134?text=Halo%20The%20Learning%20Booster%2C%20saya%20ingin%20bertanya%20tentang%20kelas%20untuk%20anak%20saya." target="_blank" rel="noopener">Chat WhatsApp</a>
+        </div>
+      </div>
+      <dl class="place reveal">
+        <dt>Lokasi</dt><dd>Graha Raya, Tangerang Selatan<br><span class="todo">alamat lengkap menyusul</span></dd>
+        <dt>Usia</dt><dd>4–10 tahun</dd>
+        <dt>Jam kelas</dt><dd>Fleksibel, sesuai kesepakatan</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Learning Booster oleh ARSH Education Center</span>
+    <span>Graha Raya, Tangerang Selatan</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
