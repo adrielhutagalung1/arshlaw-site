@@ -65,6 +65,7 @@ NAV = [
     ("layanan.html", "Layanan", "Services"),
     ("tentang.html", "Tentang Kami", "About"),
     ("penanganan-kasus/", "Penanganan Kasus", "Case Handling"),
+    ("/arsh-education/", "ARSH Education", "ARSH Education"),  # anak situs The Learning Booster (alamat mutlak, sama untuk EN & ID)
     ("kontak.html", "Kontak", "Contact"),
     ("tulisan/", "Tulisan", None),  # tulisan hanya berbahasa Indonesia: tidak tampil di menu EN
 ]
@@ -143,7 +144,7 @@ def page(lang, slug, title, description, body):
                      if wedding_theme or id_only or en_only else "")
     nav_items = [(h, i, e) for h, i, e in NAV if e or lang == "id"]
     nav = "\n      ".join(
-        f'<a href="{up}{h}"{" aria-current=\"page\"" if h == slug or (h.endswith("/") and slug.startswith(h)) else ""}>{T(lang, i, e)}</a>'
+        f'<a href="{h if h.startswith("/") else up + h}"{" aria-current=\"page\"" if h == slug or (h.endswith("/") and slug.startswith(h)) else ""}>{T(lang, i, e)}</a>'
         for h, i, e in nav_items)
     lang_top = (f'<span class="on">ID</span> / <a href="{other_href}" hreflang="en">EN</a>' if lang == "id"
                 else f'<a href="{other_href}" hreflang="id">ID</a> / <span class="on">EN</span>')
@@ -160,7 +161,7 @@ def page(lang, slug, title, description, body):
     og_image = (f'<meta property="og:image" content="{SITE}{og["image"]}">\n<meta property="og:image:width" content="1200">\n'
                 f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">'
                 if og else f'<meta property="og:image" content="{SITE}/assets/logo-arsh.png">')
-    foot_nav = "".join(f'<li><a href="{up}{h}">{T(lang, i, e)}</a></li>' for h, i, e in nav_items)
+    foot_nav = "".join(f'<li><a href="{h if h.startswith("/") else up + h}">{T(lang, i, e)}</a></li>' for h, i, e in nav_items)
     foot_practice = "".join(
         f'<li><a href="{up}layanan.html#{a}">{T(lang, ti, te)}</a></li>' for a, ti, te, *_ in PRACTICE[:5])
     return f"""<!doctype html>
