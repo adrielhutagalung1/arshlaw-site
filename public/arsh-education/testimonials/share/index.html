@@ -48,7 +48,8 @@
     <div class="wrap">
       <form class="form" id="f" novalidate>
         <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" maxlength="60" autocomplete="name" placeholder="e.g. Mrs. Rina" required><small>This name will be shown with your story.</small></div>
-        <div class="field"><label for="role">About your child <small>(optional)</small></label><input type="text" id="role" name="role" maxlength="80" placeholder="e.g. Mother of Nayla, 6 years old"></div>
+        <div class="field"><label for="initials">Your child's initials <small>(optional)</small></label><input type="text" id="initials" name="initials" maxlength="8" autocapitalize="characters" placeholder="e.g. N.A."><small>Only initials are shown, never your child's full name.</small></div>
+        <div class="field"><label for="role">About you <small>(optional)</small></label><input type="text" id="role" name="role" maxlength="80" placeholder="e.g. Mother, child aged 6"></div>
         <div class="field"><label for="program">Subject</label><select id="program" name="program"><option value="">Choose one (optional)</option><option>English Phonics</option><option>Mathematics</option><option>Creative Coding</option><option>More than one subject</option></select></div>
         <div class="field"><label for="text">Your story</label><textarea id="text" name="text" maxlength="1200" placeholder="What has changed for your child since joining?" required></textarea><span class="count" id="count">0 / 1200</span></div>
         <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -75,7 +76,7 @@
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const v=id=>document.getElementById(id);
-    const d={name:v('name').value,role:v('role').value,program:v('program').value,text:text.value,website:v('website').value,consent:v('consent').checked};
+    const d={name:v('name').value,initials:v('initials').value,role:v('role').value,program:v('program').value,text:text.value,website:v('website').value,consent:v('consent').checked};
     if(d.name.trim().length<2)return show('Please write your name.');
     if(d.text.trim().length<20)return show('Please write at least a sentence or two.');
     if(!d.consent)return show('Please tick the consent box.');

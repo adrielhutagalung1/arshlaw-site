@@ -4,7 +4,7 @@
 // dan baru tampil di situs setelah disetujui di /arsh-education/testimonials/admin/.
 
 const PROGRAMS = ["English Phonics", "Mathematics", "Creative Coding", "More than one subject"];
-const LIMITS = { name: 60, role: 80, text: 1200 };
+const LIMITS = { name: 60, initials: 8, role: 80, text: 1200 };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -39,7 +39,7 @@ async function listAll(env) {
   return items.sort((a, b) => b.created.localeCompare(a.created));
 }
 
-const publicView = ({ id, name, role, program, text, created }) => ({ id, name, role, program, text, created });
+const publicView = ({ id, name, initials, role, program, text, created }) => ({ id, name, initials, role, program, text, created });
 
 async function submit(request, env) {
   let body;
@@ -47,6 +47,7 @@ async function submit(request, env) {
   if (body.website) return json({ ok: true }); // honeypot: bot
   const t = {
     name: clean(body.name, LIMITS.name),
+    initials: clean(body.initials, LIMITS.initials).toUpperCase().replace(/[^A-Z. ]/g, "").trim(),
     role: clean(body.role, LIMITS.role),
     program: PROGRAMS.includes(body.program) ? body.program : "",
     text: String(body.text ?? "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, LIMITS.text),

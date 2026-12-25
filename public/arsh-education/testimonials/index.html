@@ -67,7 +67,7 @@
   fetch('/api/testimonials').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
     const items=d.items||[];
     if(!items.length){list.className='';list.innerHTML=empty;return}
-    list.innerHTML=items.map(t=>`<figure class="quote"><blockquote>${esc(t.text)}</blockquote><figcaption><b>${esc(t.name)}</b>${t.role?`<span>${esc(t.role)}</span>`:''}${t.program?`<span class="pill">${esc(t.program)}</span>`:''}</figcaption></figure>`).join('');
+    list.innerHTML=items.map(t=>`<figure class="quote"><blockquote>${esc(t.text)}</blockquote><figcaption><b>${esc(t.name)}</b>${(t.role||t.initials)?`<span>${esc([t.role,t.initials?'Child: '+t.initials:''].filter(Boolean).join(' · '))}</span>`:''}${t.program?`<span class="pill">${esc(t.program)}</span>`:''}</figcaption></figure>`).join('');
   }).catch(()=>{list.className='';list.innerHTML='<p class="center" style="color:var(--muted)">Testimonials could not be loaded. Please refresh the page.</p>'});
 }
 </script>
